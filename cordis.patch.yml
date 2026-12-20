@@ -1,0 +1,3 @@
+- insert:
+    - id: dsh-plugin-composer-screenshot:composer
+      name: dsh-plugin-composer-screenshot

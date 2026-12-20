@@ -1,0 +1,57 @@
+{
+  "name": "dsh-plugin-composer-screenshot",
+  "version": "1.0.0",
+  "description": "Composer screenshots for DeepSeek Harness: region or full-screen capture, lossless PNG drafts, custom shortcuts, and Windows global hotkeys.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Caelumvryne/dsh-plugin-composer-screenshot.git"
+  },
+  "homepage": "https://github.com/Caelumvryne/dsh-plugin-composer-screenshot#readme",
+  "bugs": {
+    "url": "https://github.com/Caelumvryne/dsh-plugin-composer-screenshot/issues"
+  },
+  "keywords": [
+    "deepseek",
+    "dsh",
+    "dsh-plugin",
+    "screenshot",
+    "capture",
+    "windows"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE",
+    "src",
+    "bin/win32/hotkeys.exe"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-file-drag"
+      ]
+    }
+  }
+}
